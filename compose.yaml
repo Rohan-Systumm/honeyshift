@@ -1,0 +1,21 @@
+# Published on this computer only. To expose it, read "Putting it online" in the README first.
+services:
+  honeyshift:
+    build: .
+    command: ["serve", "--host", "0.0.0.0", "--data", "/data", "--public-ip", "127.0.0.1"]
+    ports:
+      - "127.0.0.1:2222:2222"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:2121:2121"
+      - "127.0.0.1:30000-30009:30000-30009"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 100
+    restart: unless-stopped
+volumes:
+  data:
